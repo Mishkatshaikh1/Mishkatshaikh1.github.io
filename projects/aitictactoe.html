@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Tic Tac Toe</title>
+</head>
+<body>
+
+<div id="board"></div>
+<p id="status"></p>
+
+<script>
+// Images as inline SVG data URIs (swap these for your own image paths if you like)
+const IMAGES = {
+  "": "data:image/svg+xml," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50"></svg>'),
+  "X": "data:image/svg+xml," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50">' +
+    '<path d="M8 8L42 42M42 8L8 42" stroke="black" stroke-width="5" fill="none"/></svg>'),
+  "O": "data:image/svg+xml," + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50">' +
+    '<circle cx="25" cy="25" r="17" stroke="black" stroke-width="5" fill="none"/></svg>')
+};
+
+const LINES = [
+  [0,1,2],[3,4,5],[6,7,8],
+  [0,3,6],[1,4,7],[2,5,8],
+  [0,4,8],[2,4,6]
+];
+
+let cells, turn, over;
+const buttons = [];
+
+function setup() {
+  const board = document.getElementById("board");
+  for (let i = 0; i < 9; i++) {
+    const btn = document.createElement("button");
+    const img = document.createElement("img");
+    img.width = 50;
+    img.height = 50;
+    btn.appendChild(img);
+    btn.onclick = () => play(i);
+    board.appendChild(btn);
+    buttons.push(img);
+    if (i % 3 === 2) board.appendChild(document.createElement("br"));
+  }
+  reset();
+}
+
+function reset() {
+  cells = Array(9).fill("");
+  turn = "X";
+  over = false;
+  render();
+  setStatus("X's turn");
+}
+
+function render() {
+  for (let i = 0; i < 9; i++) {
+    buttons[i].src = IMAGES[cells[i]];
+    buttons[i].alt = cells[i] || "blank";
+  }
+}
+
+function setStatus(text) {
+  document.getElementById("status").textContent = text;
+}
+
+function play(i) {
+  if (over || cells[i] !== "") return;
+  cells[i] = turn;
+  render();
+
+  if (LINES.some(l => l.every(j => cells[j] === turn))) {
+    over = true;
+    setStatus(turn + " wins!");
+  } else if (cells.every(c => c !== "")) {
+    over = true;
+    setStatus("Draw!");
+  } else {
+    turn = turn === "X" ? "O" : "X";
+    setStatus(turn + "'s turn");
+  }
+}
+
+setup();
+</script>
+
+</body>
+</html>
