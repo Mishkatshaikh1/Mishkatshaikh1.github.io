@@ -1,5 +1,5 @@
 body {
-                background-color: #8bc7c7;
+                background-color: #6ccbd7;
                 color: #000000;
             }
 .title-box {
@@ -9,7 +9,7 @@ body {
                 color: #000000;
                 border: 1px solid #000000;
                 padding: 1px;
-                width: 31%;
+                width: 450px;
                 font-family: 'Cabin', Calibri, 'Trebuchet MS', sans-serif;
                 z-index: 2;
             }
@@ -28,9 +28,12 @@ body {
                 padding: 0;
             }
 @font-face {
-  font-family: "Cabin";
-  src: url("fonts/cabin-regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
+            font-family: "Cabin";
+            src: url("fonts/cabin-regular.woff2") format("woff2");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+            }
+body {
+            font-family: "Cabin", Calibri, "Trebuchet MS", sans-serif;
+            }
