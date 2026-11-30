@@ -5,13 +5,13 @@
         <title>javascript testing</title>
     </head>
     <body>
-        <div id="text">
+        <div id="iDontKnowWhyIMadeThis">
             <h1>JavaScript Testing</h1>
             <p>This is a simple page to test JavaScript functionality.</p>
             <p id="testButton">This message will change when Click me! is clicked</p>
         </div>
         <button onclick="document.getElementById('testButton').innerText = 'Button clicked!'">Click me!</button>
-        <button onclick="document.getElementById('text').style.fontFamily='sans-serif';">Change font to sans-serif</button>
+        <button onclick="document.body.style.fontFamily=document.body.style.fontFamily ? '':'sans-serif'">toggle the Font!</button>
     </body>
 </html>
   

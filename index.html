@@ -5,7 +5,8 @@
         <title>mshaikh's stuff</title>
         <link rel="icon" type="image/png" href="images/icon.png">
         <link rel="stylesheet" href="style.css">
-        <link rel="preload" href="/fonts/cabin-regular.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="fonts/cabin-regular.woff2" as="font" type="font/woff2" crossorigin>
+        <link rel="preload" href="fonts/cabin-bold.woff2" as="font" type="font/woff2" crossorigin>
     </head>
     <body>
         <div class="title-box">
@@ -13,7 +14,7 @@
         </div>
         <div style="position: absolute; top: 100px; right: 10px; width: 500px; display: flex; flex-direction: column; gap: 10px; align-items: flex-end;">
             <div id="links" class="window" style="width: 100%; box-sizing: border-box;">
-                <h2>Links</h2>
+                <h1>Links</h1>
                 <ul style="list-style-type: none; padding: 0;">
                     <li><a href="https://www.youtube.com/channel/UCs-GlZgKyrkQ6_DfHDt5CxQ" target="_blank">youtube</a></li>
                     <li><a href="https://www.github.com/mishkatshaikh1" target="_blank">github</a></li>
@@ -47,9 +48,10 @@
         </div>
         <div style="position: absolute; top: 100px; left: 10px; width: 25%; display: flex; flex-direction: column; gap: 10px; align-items: flex-start;">
             <div id="welcome" class="window" style="width: 100%; box-sizing: border-box;">
-                <h2>Welcome to mshaikh's github subdomain!</h2>
+                <h1>Welcome to mshaikh's github subdomain!</h1>
                 <p>This is currently work in progress and i am currently learning HTML!<br>I am also learning CSS and JavaScript, so expect some changes in the future</p>
             </div>
         </div>
+        <button onclick="document.body.style.fontFamily=document.body.style.fontFamily ? '':'sans-serif'" style="position: absolute; top: 10px; right: 10px;">Toggle font</button>
     </body>
 </html>
